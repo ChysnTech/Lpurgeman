@@ -1,12 +1,22 @@
-CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -g
-TARGET   := lpurgeman
-SRC      := main.cpp
 
-$(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+CXX = g++
+
+
+CXXFLAGS = -std=c++17 -Wall -Wextra
+
+
+SRCS = remain.cpp src/distros/redhatc.cpp src/distros/debianc.cpp
+
+
+TARGET = lpurgeman
+
+
+all: $(TARGET)
+
+
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS)
+
 
 clean:
 	rm -f $(TARGET)
-
-.PHONY: clean

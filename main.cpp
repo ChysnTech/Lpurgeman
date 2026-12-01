@@ -4,6 +4,9 @@
 #include <string>
 #include <vector>
 #include <sys/wait.h>
+#include <unistd.h>
+#include <vector>
+
 int main(){
     std::cout << "Lpurgreman version 0.1" << std::endl;
     std::system("df -h /");
